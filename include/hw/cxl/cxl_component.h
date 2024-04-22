@@ -307,6 +307,7 @@ typedef struct cxl_component {
 
     CDATObject cdat;
     BIState bi_state[CXL_BISTATE_MAX];
+    CXLCompObject compliance;
 } CXLComponentState;
 
 void cxl_component_register_block_init(Object *obj,
