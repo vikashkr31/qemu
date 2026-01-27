@@ -966,6 +966,8 @@ struct CXLType3Class {
                     uint64_t offset);
     bool (*set_cacheline)(CXLType3Dev *ct3d, uint64_t dpa_offset,
                           uint8_t *data);
+    uint16_t msix_vector_nr;
+
     /* Multi-headed Device */
     CXLRetCode (*mhd_get_info)(const struct cxl_cmd *cmd,
                                uint8_t *payload_in,

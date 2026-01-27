@@ -1,4 +1,5 @@
 source mhsld/Kconfig
+source compressed_type3/Kconfig
 
 config CXL
     bool

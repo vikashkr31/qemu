@@ -127,3 +127,13 @@ void qmp_cxl_release_dynamic_capacity(const char *path, uint16_t host_id,
 {
     error_setg(errp, "CXL Type 3 support is not compiled in");
 }
+
+void qmp_cxl_inject_ct3_hthresh_watermark(const char *path, Error **errp)
+{
+    error_setg(errp, "CXL CT3 support is not compiled in");
+}
+
+void qmp_cxl_inject_ct3_lthresh_watermark(const char *path, Error **errp)
+{
+    error_setg(errp, "CXL CT3 support is not compiled in");
+}

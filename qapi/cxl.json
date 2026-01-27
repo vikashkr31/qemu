@@ -635,3 +635,43 @@
            },
   'features': [ 'unstable' ]
 }
+
+##
+# @cxl-inject-ct3-hthresh-watermark:
+#
+# Inject a high-threshold watermark interrupt on a CXL compressed
+# type3 device, signaling that free memory has crossed above the
+# high threshold.  The interrupt is delivered via MSI-X vector 13.
+#
+# @path: CXL CT3 device canonical QOM path
+#
+# Features:
+#
+# @unstable: This command is subject to change.
+#
+# Since: 10.0
+##
+{ 'command': 'cxl-inject-ct3-hthresh-watermark',
+  'data': { 'path': 'str' },
+  'features': [ 'unstable' ]
+}
+
+##
+# @cxl-inject-ct3-lthresh-watermark:
+#
+# Inject a low-threshold watermark interrupt on a CXL compressed
+# type3 device, signaling that free memory has crossed below the
+# low threshold.  The interrupt is delivered via MSI-X vector 12.
+#
+# @path: CXL CT3 device canonical QOM path
+#
+# Features:
+#
+# @unstable: This command is subject to change.
+#
+# Since: 10.0
+##
+{ 'command': 'cxl-inject-ct3-lthresh-watermark',
+  'data': { 'path': 'str' },
+  'features': [ 'unstable' ]
+}

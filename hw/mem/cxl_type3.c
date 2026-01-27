@@ -1104,6 +1104,7 @@ void ct3_realize(PCIDevice *pci_dev, Error **errp)
 {
     ERRP_GUARD();
     CXLType3Dev *ct3d = CXL_TYPE3(pci_dev);
+    CXLType3Class *cvc = CXL_TYPE3_GET_CLASS(ct3d);
     CXLComponentState *cxl_cstate = &ct3d->cxl_cstate;
     ComponentRegisters *regs = &cxl_cstate->crb;
     MemoryRegion *mr = &regs->component_registers;
@@ -1160,11 +1161,11 @@ void ct3_realize(PCIDevice *pci_dev, Error **errp)
                      &ct3d->cxl_dstate.device_registers);
 
     /* MSI(-X) Initialization */
-    rc = msix_init_exclusive_bar(pci_dev, CXL_T3_MSIX_VECTOR_NR, 4, errp);
+    rc = msix_init_exclusive_bar(pci_dev, cvc->msix_vector_nr, 4, errp);
     if (rc) {
         goto err_free_special_ops;
     }
-    for (i = 0; i < CXL_T3_MSIX_VECTOR_NR; i++) {
+    for (i = 0; i < cvc->msix_vector_nr; i++) {
         msix_vector_use(pci_dev, i);
     }
 
@@ -2676,6 +2677,7 @@ static void ct3_class_init(ObjectClass *oc, const void *data)
     cvc->get_lsa = get_lsa;
     cvc->set_lsa = set_lsa;
     cvc->set_cacheline = set_cacheline;
+    cvc->msix_vector_nr = CXL_T3_MSIX_VECTOR_NR;
     cvc->mhd_get_info = NULL;
     cvc->mhd_access_valid = NULL;
     cvc->mhd_reserve_extents = NULL;

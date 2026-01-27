@@ -1,0 +1,4 @@
+config CXL_COMPRESSED_TYPE3
+    bool
+    depends on CXL_MEM_DEVICE
+    default y
