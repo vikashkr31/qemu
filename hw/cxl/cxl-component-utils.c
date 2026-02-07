@@ -159,7 +159,7 @@ static void bi_handler(CXLComponentState *cxl_cstate, hwaddr offset,
     ComponentRegisters *cregs = &cxl_cstate->crb;
     uint32_t sts, *cache_mem = cregs->cache_mem_registers;
     bool to_commit = false;
-    int type;
+    int type = 0;
 
     switch (offset) {
     case A_CXL_BI_RT_CTRL:
