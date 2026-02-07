@@ -514,7 +514,8 @@ static int cxl_type3_update_isp(Object *obj, void *opaque)
         }
 
         for (w = 0; w < ways; w++) {
-            d = cxl_cfmws_find_device(fw, hpa_base + w * granual - fw->base);
+            d = cxl_cfmws_find_device(fw, hpa_base + w * granual - fw->base,
+                                      true);
             if (d == PCI_DEVICE(ct3d)) {
                 cxl_type3_set_hdm_isp(ct3d, i, w);
             }
