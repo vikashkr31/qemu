@@ -957,8 +957,8 @@ void pc_memory_init(PCMachineState *pcms,
         memory_region_init(mr, OBJECT(machine), "cxl_host_reg", cxl_size);
         memory_region_add_subregion(system_memory, cxl_base, mr);
         cxl_base = ROUND_UP(cxl_base + cxl_size, 256 * MiB);
-        pcms->i2c_base = cxl_base + cxl_size - 0x4000;
         cxl_resv_end = cxl_fmws_set_memmap(cxl_base, maxphysaddr);
+        pcms->i2c_base = cxl_resv_end + 0x1000;
         cxl_fmws_update_mmio();
     }
 
